@@ -208,6 +208,19 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:30px}
 .chainl{display:grid;gap:6px;padding-left:1.4em;font-weight:800}.chainl u{text-decoration-color:var(--lime);text-decoration-thickness:3px}
 .opt.ok{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 25%,var(--panel))}
 .nbcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.nbcols .c1{color:#0f766e}.nbcols .c2{color:#7c3aed}
+.msec{grid-column:1/-1;margin:26px 0 0;font-family:var(--display);font-weight:400;font-size:1.5rem;color:#7fe0ff;border-top:2px dashed var(--line);padding-top:18px}
+.msec small{display:block;font:700 .95rem var(--body);color:var(--muted)}
+.osvg{width:100%;max-width:300px;height:auto;display:block;margin:auto}
+.ocard .ohead h3{margin:2px 0 10px;font-family:var(--display);font-weight:400;font-size:1.6rem;color:#7fe0ff}
+.obody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:center}
+.opic{background:var(--bg2);border-radius:18px;padding:14px}.opic.sm{max-width:260px;margin:0 auto 8px}
+.opts2{margin:0;padding-left:1.2em;display:grid;gap:8px;font-weight:700;line-height:1.5}.opts2 b{color:#7fe0ff}
+.oaud{margin-top:12px}.oaud audio,.learn audio{max-width:100%;height:40px}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;padding:0}.dot.seen{background:var(--line)}.dot.on{background:#7fe0ff;border-color:#7fe0ff;transform:scale(1.25)}
+.case{background:var(--bg2);border-left:6px solid #7ef2c4;border-radius:14px;padding:12px 16px;margin:10px 0 14px;font-weight:700}.case b{font-size:1.2rem}.case p{margin:6px 0 0}
+.say{display:grid;gap:6px;background:var(--bg2);border-radius:14px;padding:12px;margin:10px 0}.say .btn{text-align:left}
+.jump{display:inline-block;margin-top:10px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -223,10 +236,11 @@ footer{color:var(--muted);font-size:.85rem;padding-bottom:30px}
 </div></div>
 
 <header class="hero"><div class="inner">
-  <div class="kick">Grammar · First &amp; Second Conditional</div>
+  <div class="kick">Module 9 · Second Conditional &amp; Orthodontics II</div>
   <h1>What <span>If…?</span> 🤔</h1>
   <p class="lead"><b style="color:#5eead4">If it rains, I'll stay home.</b> 🌧️ &nbsp;·&nbsp; <b style="color:#c4a1ff">If I could fly, I'd go to Paris.</b> 🦸 Learn when to use each one, play the missions and win XP!</p>
   <p class="lead esl" data-es>🇲🇽 Primer condicional = algo real o posible. Segundo condicional = algo imaginario. Aprende a usarlos jugando.</p>
+  <a class="btn go jump" href="#ortho" id="jumpO">🦷 Go to Orthodontics II ↓</a>
 </div></header>
 
 <main class="inner">
@@ -401,9 +415,118 @@ const MISSIONS=[
  {id:"ww",n:7,icon:"🗣️",title:"What Would You Do?",ref:"Speaking",sub:"Ask and answer",c:"var(--violet)",run:talk},
  {id:"my",n:8,icon:"📓",title:"Real Plans & Big Dreams",ref:"Notebook project",sub:"Your own sentences",c:"var(--cyan)",run:mine},
  {id:"boss",n:9,icon:"👾",title:"Boss Battle",ref:"Everything",sub:"15 questions · only 3 lives!",boss:true,intro:"Mixed questions. You have <b>3 lives</b> ❤️❤️❤️. Good luck!",run:M=>runSteps(M,bossSteps(),{lives:3,rebuild:bossSteps})}];
+
+/* =========================================================
+   🦷 ORTHODONTICS II · Methods of orthodontic treatment
+   ========================================================= */
+const T="#7fe0ff",IV="#fdf6e3",GUM="#ff8fa3";
+const teeth=(y,n,extra)=>{let s="";for(let i=0;i<n;i++){const x=20+i*26;s+=`<rect x="${x}" y="${y}" width="22" height="30" rx="8" fill="${IV}" stroke="#d8cfb8" stroke-width="2"/>`;if(extra)s+=extra(x,y,i);}return s;};
+const OSVG={
+ fixed:`<svg viewBox="0 0 230 90" class="osvg" role="img" aria-label="braces on teeth"><rect x="10" y="14" width="210" height="22" rx="11" fill="${GUM}"/>${teeth(30,8,(x,y)=>`<rect x="${x+6}" y="${y+10}" width="10" height="10" rx="2" fill="#9aa5b8" stroke="#5c6680"/>`)}<path d="M20 45 H226" stroke="#5c6680" stroke-width="2.5"/></svg>`,
+ removable:`<svg viewBox="0 0 230 90" class="osvg" role="img" aria-label="clear aligner"><rect x="10" y="14" width="210" height="22" rx="11" fill="${GUM}"/>${teeth(30,8)}<rect x="14" y="26" width="208" height="40" rx="12" fill="#bfefff" opacity=".45" stroke="#7fe0ff" stroke-width="2.5"/><path d="M190 76 q14 6 28 -4" stroke="#7fe0ff" stroke-width="3" fill="none" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#7fe0ff"/></marker></defs><text x="120" y="86" fill="#7fe0ff" font-size="11" font-weight="800" text-anchor="middle">in ↕ out</text></svg>`,
+ functional:`<svg viewBox="0 0 230 110" class="osvg" role="img" aria-label="growing jaw guided forward"><path d="M40 30 q75 -26 150 0 v14 h-150z" fill="${GUM}"/>${teeth(42,6).replace(/x="(\d+)"/g,(m,x)=>`x="${+x+26}"`)}<path d="M52 100 q70 22 140 0 v-18 h-140z" fill="${GUM}" transform="translate(-14 0)"/><path d="M60 86 h104" stroke="#ffd166" stroke-width="4" marker-end="url(#ar2)"/><defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#ffd166"/></marker></defs><text x="115" y="80" fill="#ffd166" font-size="12" font-weight="900" text-anchor="middle">guide growth →</text></svg>`,
+ expander:`<svg viewBox="0 0 230 120" class="osvg" role="img" aria-label="palatal expander"><path d="M30 110 q0 -100 85 -100 q85 0 85 100" fill="none" stroke="${IV}" stroke-width="22" stroke-linecap="round"/><path d="M52 104 q0 -74 63 -74 q63 0 63 74z" fill="${GUM}" opacity=".6"/><rect x="98" y="58" width="34" height="26" rx="5" fill="#9aa5b8" stroke="#5c6680" stroke-width="2"/><circle cx="115" cy="71" r="6" fill="#5c6680"/><path d="M60 71 h36 M134 71 h36" stroke="#9aa5b8" stroke-width="4"/><path d="M48 71 l-12 0 M182 71 l12 0" stroke="#ffd166" stroke-width="4" marker-end="url(#ar3)"/><defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#ffd166"/></marker></defs></svg>`,
+ headgear:`<svg viewBox="0 0 230 130" class="osvg" role="img" aria-label="headgear"><circle cx="115" cy="62" r="44" fill="#f5c9a0"/><path d="M72 46 q43 -46 86 0" fill="#5b3a29"/><circle cx="100" cy="58" r="4" fill="#26103f"/><circle cx="130" cy="58" r="4" fill="#26103f"/><path d="M68 40 q47 -40 94 0" fill="none" stroke="${T}" stroke-width="6"/><path d="M70 64 q-10 30 30 34 M160 64 q10 30 -30 34" fill="none" stroke="${T}" stroke-width="5"/><path d="M100 92 h30" stroke="#9aa5b8" stroke-width="5"/><rect x="104" y="84" width="22" height="8" rx="3" fill="${IV}"/></svg>`,
+ surgery:`<svg viewBox="0 0 230 110" class="osvg" role="img" aria-label="jaw surgery with plates and screws"><path d="M20 30 q95 90 190 0 v30 q-95 70 -190 0z" fill="#efe9dc" stroke="#cfc6b0" stroke-width="2"/><path d="M95 52 l-4 40 M140 52 l4 40" stroke="#ff4f6d" stroke-width="3" stroke-dasharray="5 4"/><rect x="80" y="64" width="30" height="8" rx="3" fill="#9aa5b8"/><rect x="128" y="64" width="30" height="8" rx="3" fill="#9aa5b8"/>${[84,106,132,154].map(x=>`<circle cx="${x}" cy="68" r="3" fill="#5c6680"/>`).join("")}<text x="115" y="106" fill="#ff8fa3" font-size="12" font-weight="900" text-anchor="middle">bone repositioned ✂️</text></svg>`,
+ retainer:`<svg viewBox="0 0 230 120" class="osvg" role="img" aria-label="Hawley retainer"><path d="M30 110 q0 -100 85 -100 q85 0 85 100" fill="none" stroke="${IV}" stroke-width="22" stroke-linecap="round"/><path d="M50 106 q0 -76 65 -76 q65 0 65 76z" fill="#ff8fc8" opacity=".75"/><path d="M48 52 q67 -60 134 0" fill="none" stroke="#9aa5b8" stroke-width="3.5"/><circle cx="115" cy="22" r="3" fill="#5c6680"/></svg>`,
+ time:`<svg viewBox="0 0 230 110" class="osvg" role="img" aria-label="treatment calendar"><rect x="30" y="16" width="80" height="80" rx="12" fill="${IV}"/><rect x="30" y="16" width="80" height="20" rx="10" fill="#ff4f6d"/><text x="70" y="76" font-size="30" font-weight="900" text-anchor="middle" fill="#1f2340">1–3</text><text x="70" y="92" font-size="11" font-weight="800" text-anchor="middle" fill="#1f2340">YEARS</text><circle cx="170" cy="56" r="38" fill="#26205a" stroke="${T}" stroke-width="4"/><path d="M182 36 a22 22 0 1 0 6 36 a18 18 0 1 1 -6 -36z" fill="#ffd166"/><text x="170" y="108" fill="${T}" font-size="11" font-weight="800" text-anchor="middle">retainer at night</text></svg>`};
+
+/* ---------- slide-based study cards (teacher's own lesson + audios) ---------- */
+const AUD=n=>`audio/ortho-${String(n).padStart(2,"0")}.mp3`;
+const OC=[
+ {k:"intro",t:"Introduction",img:"time",aud:[4,5],es:"Introducción",pts:["<b>Orthodontics</b> is a special area of dentistry that helps <b>straighten teeth</b> and <b>correct the bite</b>.","It improves the smile, makes <b>chewing</b> easier and keeps teeth healthier.","Appliances: braces, clear aligners, expanders, functional appliances, headgear and, in severe cases, jaw surgery.","Some appliances <b>move teeth</b>, some <b>guide jaw growth</b>, and others <b>keep teeth in place</b> after treatment."]},
+ {k:"fixed",t:"1. Fixed Appliances",img:"fixed",aud:[6],es:"Aparatos fijos",pts:["<b>What are they?</b> Devices that <b>stay on the teeth</b>.","<b>Examples:</b> braces (metal or ceramic <b>brackets</b> + <b>wires</b>), <b>lingual braces</b> (behind the teeth).","<b>What they do:</b> move teeth in all directions, fix <b>crowding</b>, rotate teeth, close <b>gaps</b>.","They give <b>strong control</b> for better results."]},
+ {k:"removable",t:"2. Removable Appliances",img:"removable",aud:[7],es:"Aparatos removibles",pts:["<b>What are they?</b> Devices that patients can <b>take in and out</b>.","<b>Examples:</b> clear aligners (Invisalign, Byte), simple plates or retainers for small corrections.","<b>What they do:</b> move teeth slightly and help guide simple corrections.","⚠️ They work <b>only</b> when patients wear them correctly."]},
+ {k:"functional",t:"3. Functional Appliances",img:"functional",aud:[8],es:"Aparatos funcionales",pts:["<b>Who are they for?</b> Children and teenagers who are <b>still growing</b>.","<b>Purpose:</b> guide <b>jaw growth</b> and correct <b>skeletal</b> problems (Class II, Class III).","<b>Examples:</b> functional expanders, headgear, <b>reverse pull facemask</b>."]},
+ {k:"expander",t:"4. Expanders",img:"expander",aud:[9],es:"Expansores",pts:["<b>Purpose:</b> make the <b>upper jaw wider</b>, create more <b>space</b>, improve <b>breathing</b> and airflow.","<b>Fixed expanders:</b> best for real <b>palatal expansion</b>.","<b>Removable expanders:</b> mainly push teeth, not true expansion."]},
+ {k:"headgear",t:"5. Headgear",img:"headgear",aud:[10],es:"Aparato extraoral (headgear)",pts:["<b>What is it?</b> A device worn <b>around the head</b> and attached to the teeth.","<b>Purpose:</b> correct <b>jaw position</b>, help with <b>overbite</b> or <b>underbite</b>.","Usually for <b>growing</b> patients."]},
+ {k:"surgery",t:"6. Jaw Surgery",img:"surgery",aud:[11],es:"Cirugía ortognática",pts:["<b>When?</b> For <b>severe</b> bite problems when <b>growth is complete</b>, and when appliances alone cannot fix the jaw.","<b>Process:</b> the bone is <b>repositioned</b> and fixed with <b>plates</b> or <b>screws</b>.","After surgery, <b>braces</b> continue to align the teeth."]},
+ {k:"retainer",t:"7. Retainers",img:"retainer",aud:[12],es:"Retenedores",pts:["<b>When?</b> After braces or aligners, to <b>keep teeth in place</b>.","<b>Removable:</b> clear plastic (Essix, Zendura, Vivera) or <b>Hawley</b> (plastic + wire).","<b>Fixed:</b> a thin wire <b>glued behind</b> the front teeth.","They <b>prevent teeth from moving back</b>. Most patients need them for many years."]},
+ {k:"time",t:"Treatment Time",img:"time",aud:[13],es:"Tiempo de tratamiento",pts:["Braces / aligners: usually <b>1–3 years</b>.","It depends on the problem, <b>bone health</b> and <b>patient cooperation</b>.","After treatment: retainers <b>full-time for 6 months</b>, then <b>at night</b> for many years."]},
+ {k:"summary",t:"Summary",img:"fixed",aud:[14],es:"Resumen",pts:["Each method has a purpose: <b>move teeth</b>, <b>guide jaw growth</b>, <b>create space</b> or <b>keep teeth</b> in their new position.","Treatment usually lasts 1–3 years and <b>retainers</b> are very important.","Orthodontics improves the smile, the bite and the overall health of the mouth."]}];
+const OBJ=`<div class="learn" style="--c:${T};grid-column:1/-1"><b class="lt">🎯 Learning objectives</b><p>By the end of this lesson you can:<br>① define orthodontic treatment and its main purpose · ② identify different types of appliances · ③ describe what each appliance does and who uses it · ④ explain why treatment time varies and why retainers are important.</p><p class="es">💡 Al final podrás definir el tratamiento de ortodoncia, identificar los aparatos, describir qué hace cada uno y quién lo usa, y explicar por qué el tiempo varía y por qué los retenedores son importantes.</p><div class="row"><audio controls preload="none" src="${AUD(3)}"></audio></div></div>`;
+function study(M){const st=openMission(M);let i=0;const seen=new Set();
+  const show=()=>{const c=OC[i];seen.add(i);
+   st.innerHTML=`<div class="card ocard"><div class="ohead"><span class="kick">Slide ${i+1} / ${OC.length}</span><h3>${c.t}${S.es?` <span class="esl" style="display:inline">· ${c.es}</span>`:""}</h3></div>
+   <div class="obody"><div class="opic">${OSVG[c.img]}</div><ul class="opts2">${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+   <div class="row oaud">${c.aud.map(a=>`<audio controls preload="none" src="${AUD(a)}"></audio>`).join("")}<button class="btn" type="button" id="otts">🔊 Read aloud</button></div>
+   <div class="dots">${OC.map((_,k)=>`<button type="button" class="dot${k===i?" on":""}${seen.has(k)?" seen":""}" data-k="${k}" aria-label="Slide ${k+1}"></button>`).join("")}</div>
+   <div class="row" style="justify-content:space-between"><button class="btn" id="oprev" type="button" ${i?"":"disabled"}>← Back</button><button class="btn go" id="onext" type="button">${i<OC.length-1?"Next →":"Finish ✔"}</button></div></div>`;
+   $("otts").onclick=()=>speak(c.t+". "+c.pts.map(p=>p.replace(/<[^>]+>/g,"")).join(" "));
+   $("oprev").onclick=()=>{i--;show();};$("onext").onclick=()=>{if(i<OC.length-1){i++;show();}else endMission(M,seen.size/OC.length,`<p style="font-weight:800">📚 You studied ${seen.size} of ${OC.length} slides. Now test yourself in the next missions!</p>`);};
+   st.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{i=+d.dataset.k;show();});
+   st.querySelector(".ocard").scrollIntoView({block:"nearest"});};
+  show();}
+
+/* ---------- vocabulary ---------- */
+const OV=[["bracket","a small piece glued on each tooth that holds the wire","bracket"],["archwire","the metal wire that moves the teeth","arco / alambre"],["clear aligner","a transparent plastic tray you can take out","alineador transparente"],["crowding","when teeth don't have enough space","apiñamiento"],["gap","a space between two teeth","diastema / espacio"],["overbite","the upper teeth cover the lower teeth too much","sobremordida"],["underbite","the lower teeth are in front of the upper teeth","mordida invertida / prognatismo"],["upper jaw","the top jaw (maxilla)","maxilar superior"],["palate","the roof of the mouth","paladar"],["retainer","a device that keeps teeth in their new position","retenedor"],["lingual braces","braces placed behind the teeth","brackets linguales"],["headgear","a device worn around the head, attached to the teeth","aparato extraoral"]];
+const OV_RULES=`<div class="agrid" style="grid-column:1/-1">${OV.map(v=>`<button class="acard" type="button" data-say="${v[0]}"><b>${v[0]}</b><span style="font-weight:700;color:var(--muted);font-size:.85rem">${v[1]}</span><span class="esl">${v[2]}</span></button>`).join("")}</div>`;
+function ovSteps(){return shuffle(OV).slice(0,10).map(v=>({q:"📖 “"+v[1]+"”<small>Which word is it?</small>",o:pick3(v[0],OV.map(x=>x[0])),a:v[0],say:v[0]}));}
+
+/* ---------- name the appliance ---------- */
+const AP=[["fixed","fixed appliances (braces)","They stay on the teeth and move them in all directions."],["removable","removable appliances (aligners)","Patients can take them in and out. They only work if the patient wears them."],["functional","functional appliances","They guide jaw growth in children and teenagers."],["expander","an expander","It makes the upper jaw wider and creates space."],["headgear","headgear","It is worn around the head and corrects jaw position in growing patients."],["surgery","jaw surgery","The bone is repositioned with plates or screws when growth is complete."],["retainer","a retainer","It keeps the teeth in place after braces or aligners."]];
+function apSteps(){return shuffle(AP).map(a=>({q:`<div class="opic sm">${OSVG[a[0]]}</div>“${a[2]}”<small>Which treatment is it?</small>`,o:pick3(a[1],AP.map(x=>x[1])),a:a[1],say:a[1]}));}
+
+/* ---------- true or false ---------- */
+const TF=[["Orthodontic treatment usually lasts 1 to 3 years.",true],["Clear aligners work even if the patient doesn't wear them.",false,"They work only when patients wear them correctly."],["Functional appliances are mainly for adults who stopped growing.",false,"They are for children and teenagers who are still growing."],["Fixed expanders are the best option for real palatal expansion.",true],["Removable expanders produce true skeletal expansion.",false,"They mainly push teeth, not true expansion."],["Jaw surgery is used when growth is complete and the problem is severe.",true],["After surgery, the patient doesn't need braces.",false,"Braces continue to align the teeth after surgery."],["After treatment, retainers are worn full-time for about 6 months.",true],["A fixed retainer is a thin wire glued behind the front teeth.",true],["Headgear is usually for growing patients.",true],["Lingual braces are placed on the front of the teeth.",false,"Lingual braces go behind the teeth."],["Treatment time depends on the problem, bone health and patient cooperation.",true]];
+function tfSteps(){return shuffle(TF).slice(0,10).map(t=>({q:"🩺 "+t[0],o:["✅ True","❌ False"],keep:true,a:t[1]?"✅ True":"❌ False",why:t[2]||"",say:t[0]}));}
+
+/* ---------- sort by purpose ---------- */
+const PU=[["braces","move teeth"],["clear aligners","move teeth"],["lingual braces","move teeth"],["reverse pull facemask","guide jaw growth"],["headgear","guide jaw growth"],["functional expander","guide jaw growth"],["fixed expander","create space"],["Hawley retainer","keep teeth in place"],["Essix retainer","keep teeth in place"],["bonded wire behind front teeth","keep teeth in place"]];
+const PUC={"move teeth":"#7fe0ff","guide jaw growth":"#ffd166","create space":"#7ef2c4","keep teeth in place":"#ff8fc8"};
+function sortP(M){const st=openMission(M);const list=shuffle(PU);let n=0,ok=0;const box={};Object.keys(PUC).forEach(k=>box[k]=[]);
+  const draw=()=>{$("pub").innerHTML=Object.keys(PUC).map(k=>`<div class="bin" style="--c:${PUC[k]}"><b>${k}</b><div>${box[k].map(v=>`<span class="chip">${v}</span>`).join("")}</div></div>`).join("");};
+  const show=()=>{const [v,k]=list[n];$("puq").innerHTML=`<div class="bigq"><small>${n+1} / ${list.length}</small><b>${v}</b></div>`;speak(v);$("puo").innerHTML="";
+   Object.keys(PUC).forEach(c=>{const b=el("button","opt",c);b.type="button";b.onclick=()=>{const g=c===k;if(g)ok++;beep(g);box[k].push(v);draw();$("puf").innerHTML=(g?"✅ ":"❌ ")+`<b>${v}</b> → ${k}`;n++;if(n<list.length)show();else{$("puo").innerHTML="";$("puq").innerHTML="";endMission(M,ok/list.length);}};$("puo").appendChild(b);});};
+  st.innerHTML=`<div class="card"><div class="prompt">🗂️ What is its main purpose?<small>Put each appliance in the right group.</small>${S.es?`<span class="esl">🇲🇽 ¿Cuál es su función principal? Mover dientes, guiar el crecimiento del maxilar, crear espacio o mantener los dientes en su lugar.</span>`:""}</div><div id="puq"></div><div class="opts" id="puo"></div><p id="puf" style="font-weight:800;min-height:1.5em"></p><div class="bins" id="pub"></div></div>`;draw();show();}
+
+/* ---------- conditionals in the clinic ---------- */
+const CL_RULES=`<div class="two">
+<div class="side" style="--c:${C1}"><b class="lt">1️⃣ Real advice for the patient</b>${FORM(C1,"present","will / won't")}<p class="ex">If you <u>don't wear</u> your retainer, your teeth <b>will move</b> back.</p><p class="ex">If you <u>wear</u> your aligners 22 hours a day, the treatment <b>will be</b> faster.</p><p class="es">💡 Para advertencias y consecuencias reales: Si no usas tu retenedor, tus dientes se van a mover.</p></div>
+<div class="side" style="--c:${C2}"><b class="lt">2️⃣ Imaginary cases &amp; advice</b>${FORM(C2,"past","would / wouldn't")}<p class="ex">If the patient <u>were</u> an adult, she <b>would need</b> surgery.</p><p class="ex">If I <u>were</u> you, I <b>would choose</b> lingual braces.</p><p class="es">💡 Para casos hipotéticos y consejos: Si yo fuera tú, elegiría brackets linguales.</p></div></div>`;
+function clSteps(){return shuffle([
+  {q:"If you don't wear your retainer, your teeth"+G+"back.",o:["will move","would move","moved"],a:"will move"},
+  {q:"If the patient"+G+"the aligners correctly, they will work.",o:["wears","will wear","wore"],a:"wears"},
+  {q:"If I were you, I"+G+"a clear aligner. It's almost invisible.",o:["would choose","will choose","chose"],a:"would choose"},
+  {q:"If this patient were still growing, we"+G+"a functional appliance.",o:["would use","will use","used"],a:"would use"},
+  {q:"If his upper jaw"+G+"wider, he would breathe better.",o:["were","is","will be"],a:"were"},
+  {q:"If you eat hard candy, you"+G+"a bracket.",o:["will break","would break","broke"],a:"will break"},
+  {q:"If the problem"+G+"severe, she would need jaw surgery.",o:["were","is being","will be"],a:"were"},
+  {q:"We won't remove the braces if the teeth"+G+"aligned.",o:["aren't","won't be","weren't"],a:"aren't"},
+  {q:"Which is <b>real advice</b> for a patient today?",o:["If you brush after meals, your brackets will stay clean.","If you brushed after meals, your brackets would stay clean."],keep:true,a:"If you brush after meals, your brackets will stay clean."}]);}
+
+/* ---------- patient cases (role-play) ---------- */
+const CASES=[
+ {p:"👦 Leo, 9 years old",d:"His upper jaw is narrow and his teeth have no space. He breathes through his mouth.",a:"an expander",o:["an expander","jaw surgery","a fixed retainer"],w:"Expanders make the upper jaw wider, create space and improve breathing.",s:["If Leo uses a fixed expander, his upper jaw will get wider.","If he didn't have treatment now, he would have more crowding later."]},
+ {p:"👩‍💼 Sofía, 28 years old",d:"She has mild crowding. She works with clients and wants something almost invisible that she can take out.",a:"clear aligners",o:["clear aligners","headgear","a functional appliance"],w:"Clear aligners are removable and almost invisible, good for small corrections.",s:["If you wear your aligners 22 hours a day, they will work.","If I were you, I would choose clear aligners."]},
+ {p:"👧 Mía, 11 years old",d:"She has a Class II problem: a big overbite. She is still growing.",a:"a functional appliance",o:["a functional appliance","jaw surgery","a Hawley retainer"],w:"Functional appliances guide jaw growth in growing patients (Class II, Class III).",s:["If Mía uses a functional appliance now, it will guide her jaw growth.","If she were an adult, she would probably need surgery."]},
+ {p:"🧔 Daniel, 25 years old",d:"He has a severe underbite (Class III). His growth is complete and braces alone can't fix it.",a:"jaw surgery + braces",o:["jaw surgery + braces","clear aligners only","an expander"],w:"Severe skeletal problems after growth need jaw surgery; braces continue after.",s:["If you have jaw surgery, the bone will be fixed with plates or screws.","If Daniel were 10 years old, we would try a facemask."]},
+ {p:"🧑 Ana, 16 years old",d:"Today she finished her treatment with braces. Her teeth look great!",a:"a retainer",o:["a retainer","headgear","an expander"],w:"Retainers keep teeth in place: full-time for 6 months, then at night.",s:["If you don't wear your retainer, your teeth will move back.","If I were you, I would wear it every night."]},
+ {p:"👦 Tom, 14 years old",d:"He has crowding and some rotated teeth. He needs strong control of tooth movement.",a:"fixed braces",o:["fixed braces","a retainer only","jaw surgery"],w:"Fixed braces move teeth in all directions, fix crowding and rotations.",s:["If you eat hard food, you will break a bracket.","If we used aligners, we wouldn't have the same control."]}];
+function cases(M){const st=openMission(M);let n=0,ok=0;const list=shuffle(CASES);
+  const show=()=>{const c=list[n];
+   st.innerHTML=`<div class="card"><div class="prompt">👩‍⚕️ Patient case ${n+1} / ${list.length}<small>Read the case. Choose the best treatment. Then explain it to your “patient” with a conditional.</small>${S.es?`<span class="esl">🇲🇽 Lee el caso, elige el mejor tratamiento y explícaselo a tu “paciente” usando un condicional.</span>`:""}</div>
+   <div class="case"><b>${c.p}</b><p>${c.d}</p></div><div class="opts" id="cao"></div><div id="caf"></div></div>`;
+   shuffle(c.o).forEach(o=>{const b=el("button","opt",o);b.type="button";b.onclick=()=>{const g=o===c.a;if(g)ok++;beep(g);st.querySelectorAll("#cao .opt").forEach(x=>{x.disabled=true;if(x.textContent===c.a)x.classList.add("ok");});
+     $("caf").innerHTML=`<div class="fb ${g?"good":"bad"}">${g?"✅ Correct!":"❌ Best option: "+c.a} — ${c.w}</div><div class="say"><b>🗣️ Say it to your patient:</b>${c.s.map(x=>`<button class="btn sm" type="button" data-say="${x}">🔊 ${x}</button>`).join("")}<p style="margin:6px 0 0;color:var(--muted);font-weight:700">✍️ Now write one more sentence of your own with <i>If…</i></p></div><div class="row"><button class="btn go" id="canx" type="button">${n<list.length-1?"Next patient →":"Finish ✔"}</button></div>`;
+     $("canx").onclick=()=>{n++;if(n<list.length)show();else endMission(M,ok/list.length);};$("canx").focus();};$("cao").appendChild(b);});};
+  show();}
+
+/* ---------- ortho boss ---------- */
+function oBoss(){return shuffle([...ovSteps().slice(0,4),...apSteps().slice(0,4),...tfSteps().slice(0,4),...clSteps().slice(0,3)]).slice(0,15);}
+
+MISSIONS.push(
+ {id:"o1",n:1,sec:"🦷 ORTHODONTICS II · Methods of orthodontic treatment",icon:"📚",title:"Study the Lesson",ref:"Orthodontics II · Slides + audio",sub:"10 illustrated cards with your teacher's audios",c:T,rules:OBJ,run:study},
+ {id:"o2",n:2,icon:"📖",title:"Ortho Vocabulary",ref:"Orthodontics II · Words",sub:"bracket, crowding, overbite…",c:"#7ef2c4",rules:OV_RULES,run:M=>runSteps(M,ovSteps())},
+ {id:"o3",n:3,icon:"🔧",title:"Name the Treatment",ref:"Orthodontics II · Appliances",sub:"What is it? What does it do?",c:"#ffd166",run:M=>runSteps(M,apSteps())},
+ {id:"o4",n:4,icon:"🗂️",title:"What's It For?",ref:"Orthodontics II · Purpose",sub:"Move, guide, create space, keep",c:"#ff8fc8",run:sortP},
+ {id:"o5",n:5,icon:"✅",title:"True or False?",ref:"Orthodontics II · Facts",sub:"Treatment time, retainers…",c:T,run:M=>runSteps(M,tfSteps())},
+ {id:"o6",n:6,icon:"💬",title:"Conditionals in the Clinic",ref:"Grammar + Orthodontics",sub:"If you don't wear your retainer…",c:C2,rules:CL_RULES,run:M=>runSteps(M,clSteps())},
+ {id:"o7",n:7,icon:"👩‍⚕️",title:"Patient Cases",ref:"Role-play",sub:"Choose and explain the treatment",c:"#7ef2c4",run:cases},
+ {id:"oboss",n:8,icon:"🦷",title:"Ortho Boss Battle",ref:"Orthodontics II · Everything",sub:"15 questions · only 3 lives!",boss:true,intro:"Mixed orthodontics questions. You have <b>3 lives</b> ❤️❤️❤️. Good luck, doctor!",run:M=>runSteps(M,oBoss(),{lives:3,rebuild:oBoss})});
 function play(M){M.run(M);}
 function showMap(){CUR=null;keyHandler=null;$("view").hidden=true;$("view").innerHTML="";const m=$("map");m.hidden=false;m.innerHTML="";
-  MISSIONS.forEach(M=>{const st=S.stars[M.id]||0;const E=S.es&&MES[M.id];const b=el("button","mcard"+(st?" done":"")+(M.boss?" boss":""));b.type="button";if(M.c)b.style.setProperty("--c",M.c);
+  MISSIONS.forEach(M=>{if(M.sec)m.appendChild(Object.assign(el("h2","msec",M.sec+(S.es?"<small>🦷 Ortodoncia II · Métodos de tratamiento ortodóntico</small>":"")),{id:"ortho"}));const st=S.stars[M.id]||0;const E=S.es&&MES[M.id];const b=el("button","mcard"+(st?" done":"")+(M.boss?" boss":""));b.type="button";if(M.c)b.style.setProperty("--c",M.c);
     b.innerHTML=`<span class="n">${M.n}</span><span class="ic">${M.icon}</span><span class="ref">${M.ref}</span><b>${M.title}</b><span class="sub">${M.sub}</span>${E?`<span class="esl">🇲🇽 ${E.t} · ${E.s}</span>`:""}<span class="stars" aria-label="${st} of 3 stars">${starHtml(st)}</span>`;b.onclick=()=>play(M);m.appendChild(b);});
   hud();}
 
@@ -422,6 +545,18 @@ const MES={
 const ESW={};
 const ESQ=[[/^Real \/ possible/,"¿Es real / posible (1º) o imaginario (2º)?"],[/^Choose the best ending/,"Elige el mejor final."]];
 const ESP=[[/^First conditional:/,"Primer condicional: If + presente, …"],[/^Second conditional:/,"Segundo condicional: If + pasado, …"],[/real, possible/,"¿Qué condicional es para situaciones reales o posibles?"],[/imaginary<\/b> situations/,"¿Qué condicional es para situaciones imaginarias?"],[/^Which sentence is correct/,"¿Qué oración es correcta?"],[/If I.*you, I would/,"Si yo fuera tú… (para dar consejos)"],[/will|won't|'ll/,"Primer condicional: If + presente, will + verbo."],[/would/,"Segundo condicional: If + pasado, would + verbo."],[/./,"¿Presente o pasado? ¿will o would?"]];
+Object.assign(MES,{
+ o1:{t:"Estudia la lección",s:"10 tarjetas ilustradas con los audios de tu maestra"},
+ o2:{t:"Vocabulario de ortodoncia",s:"bracket, apiñamiento, sobremordida…"},
+ o3:{t:"Nombra el tratamiento",s:"¿Qué es? ¿Qué hace?"},
+ o4:{t:"¿Para qué sirve?",s:"Mover, guiar, crear espacio, mantener"},
+ o5:{t:"¿Verdadero o falso?",s:"Tiempo de tratamiento, retenedores…"},
+ o6:{t:"Condicionales en la clínica",s:"Si no usas tu retenedor…",r:`<p>🦷 En la consulta usamos los condicionales para <b>explicar consecuencias</b> y <b>dar consejos</b> al paciente.</p><p>1️⃣ <b>Real:</b> If + presente, will + verbo → <i>If you don't wear your retainer, your teeth will move back.</i> = Si no usas tu retenedor, tus dientes se van a regresar.</p><p>2️⃣ <b>Imaginario / consejo:</b> If + pasado, would + verbo → <i>If I were you, I would choose clear aligners.</i> = Si yo fuera tú, elegiría alineadores transparentes. · <i>If she were an adult, she would need surgery.</i> = Si fuera adulta, necesitaría cirugía.</p>`},
+ o7:{t:"Casos de pacientes",s:"Elige y explica el tratamiento"},
+ oboss:{t:"Batalla final de ortodoncia",s:"15 preguntas · ¡solo 3 vidas!",i:"Preguntas mezcladas de ortodoncia. Tienes 3 vidas. ¡Suerte, doctor(a)!"}});
+OV.forEach(v=>ESW[v[0]]=v[2]);Object.assign(ESW,{"fixed appliances (braces)":"aparatos fijos (brackets)","removable appliances (aligners)":"aparatos removibles (alineadores)","functional appliances":"aparatos funcionales","an expander":"un expansor","jaw surgery":"cirugía ortognática","a retainer":"un retenedor"});
+ESQ.push([/^Which word is it\?$/,"¿Qué palabra es? Lee la definición."],[/^Which treatment is it\?$/,"¿Qué tratamiento es?"]);
+ESP.unshift([/^🩺/,"¿Verdadero o falso? Recuerda la lección."],[/^📖/,"Lee la definición y elige la palabra."],[/class="opic/,"Lee la descripción y elige el tratamiento."],[/real advice/,"¿Cuál es un consejo real para el paciente hoy? (primer condicional)"],[/retainer|aligner|patient|bracket|jaw|surgery|functional/,"Consecuencia real → If + presente, will. Caso imaginario o consejo → If + pasado, would."]);
 function addEs(card,s){const p=card.querySelector(".prompt");p.querySelectorAll("small").forEach(sm=>{const t=sm.textContent.trim();for(const [re,es] of ESQ){if(re.test(t)){sm.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 ${t.replace(re,es)}</span>`);break;}}});
   for(const [re,es] of ESP){if(re.test(s.q)){p.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 ${es}</span>`);break;}}
   if(/<span class='h'>\(/.test(s.q)&&!p.querySelector(".esl"))p.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 Completa con la forma correcta del verbo entre paréntesis.</span>`);
