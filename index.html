@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What If? First &amp; Second Conditional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: "what if?" mission map — night navy, sunny accent; teal = 1st conditional (real), lilac = 2nd conditional (imaginary); formula strips, chain story and a two-column notebook page/cyan/pink accents, chunky Bungee type; one question at a time with XP, streaks and stars */
+:root{
+  --bg:#0f1330; --bg2:#161b44; --panel:#1d2354; --panel2:#262d66; --ink:#f3f4ff; --muted:#aab0e0; --line:#343c7d;
+  --lime:#ffd166; --pink:#ff4fa3; --cyan:#3be3ff; --sun:#ffcf3a; --violet:#9b7bff;
+  --ok:#4be08a; --no:#ff6b6b;
+  --display:"Bungee", "Arial Black", system-ui, sans-serif; --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,#2a2170 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#14306a 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;min-height:100vh}
+.inner{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:var(--body);color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:20;background:rgba(15,19,48,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hud .inner{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.lvl{font-family:var(--display);font-size:.95rem;color:var(--sun);white-space:nowrap}
+.xp{flex:1 1 160px;min-width:120px;height:14px;background:var(--bg2);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width .4s}
+.xpn{font-weight:900;font-size:.9rem;color:var(--lime);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:4px;font-weight:900;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.9rem}
+.icon-btn{background:var(--panel);border:2px solid var(--line);border-radius:10px;width:38px;height:34px;cursor:pointer;font-size:1rem}
+
+header.hero .inner{padding-block:28px 10px}
+.kick{font:900 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,7vw,3.6rem);line-height:1;margin:6px 0 8px;text-shadow:0 0 18px rgba(184,243,74,.35)}
+h1 span{color:var(--lime)}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.1;margin:2px 0 0}
+h3{font-family:var(--display);font-weight:400;font-size:1.1rem;margin:0 0 8px;color:var(--cyan)}
+
+/* MAP */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;padding-block:18px 50px}
+.mcard{position:relative;text-align:left;background:linear-gradient(160deg,var(--panel2),var(--panel));border:2px solid var(--line);border-radius:20px;padding:16px 16px 14px;cursor:pointer;display:grid;gap:6px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--c,var(--lime));box-shadow:0 10px 30px -12px var(--c,var(--lime))}
+.mcard .ic{font-size:2rem;line-height:1}
+.mcard .n{position:absolute;top:12px;right:14px;font-family:var(--display);color:var(--c,var(--lime));font-size:1.4rem;opacity:.85}
+.mcard b{font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.15}
+.mcard .sub{color:var(--muted);font-weight:700;font-size:.92rem}
+.mcard .ref{font:900 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--lime))}
+.stars{letter-spacing:2px;font-size:1.1rem}
+.stars .off{opacity:.25;filter:grayscale(1)}
+.mcard.done{border-color:var(--c,var(--lime))}
+.mcard.boss{--c:var(--pink);background:linear-gradient(160deg,#3a1d54,#22184a)}
+.mcard.bonus{--c:var(--sun)}
+
+/* MISSION VIEW */
+.mtop{display:flex;gap:14px;align-items:center;padding-top:20px;flex-wrap:wrap}
+.btn{font:900 1rem var(--body);padding:11px 20px;border-radius:14px;border:2px solid var(--line);background:var(--panel);cursor:pointer}
+.btn.go{background:var(--lime);border-color:var(--lime);color:#14172f}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.ghost{background:transparent}
+.mbar{height:10px;border-radius:999px;background:var(--bg2);border:2px solid var(--line);margin:14px 0;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--sun));transition:width .35s}
+.intro{background:var(--bg2);border:2px dashed var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px;color:var(--muted);font-weight:700}
+.intro b{color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:14px}
+.rule{background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--c,var(--cyan));border-radius:14px;padding:10px 14px;font-weight:700}
+.rule b{color:var(--c,var(--cyan));font-family:var(--display);font-weight:400}
+.qcard{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:grid;gap:14px;margin-bottom:30px}
+.qmeta{display:flex;justify-content:space-between;font:900 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prompt{font-size:1.25rem;font-weight:800;line-height:1.55}
+.prompt small{display:block;font-size:.9rem;color:var(--muted);font-weight:700;margin-top:4px}
+.prompt .h{color:var(--muted);font-style:italic;font-weight:700;font-size:1rem}
+.prompt svg{width:76px;height:76px;float:left;margin:0 12px 4px 0;border-radius:14px}
+.gap{display:inline-block;min-width:4.2em;border-bottom:3px dashed var(--sun);text-align:center;color:var(--sun);padding:0 4px}
+.gap.filled{border-bottom-style:solid;color:var(--lime)}
+.red{color:var(--pink);font-weight:900}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.opt{font:800 1.05rem var(--body);text-align:left;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);cursor:pointer;transition:transform .1s,border-color .15s,background .15s}
+.opt:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.opt.right{background:rgba(75,224,138,.18);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:rgba(255,107,107,.15);border-color:var(--no);color:var(--no)}
+.fb{border-radius:14px;padding:10px 14px;font-weight:800}
+.fb.good{background:rgba(75,224,138,.14);color:var(--ok)}
+.fb.bad{background:rgba(255,107,107,.13);color:#ffb0b0}
+.fb span{display:block;color:var(--ink);font-weight:700;margin-top:3px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pop{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.hearts{letter-spacing:2px;font-size:1rem}
+
+/* chat log */
+.log{display:grid;gap:8px;margin-bottom:14px}
+.bubble{max-width:min(560px,88%);padding:10px 14px;border-radius:18px;font-weight:700;background:var(--panel2);justify-self:start;border-bottom-left-radius:4px}
+.bubble.r{justify-self:end;background:#3a2a6e;border-bottom-left-radius:18px;border-bottom-right-radius:4px}
+.bubble .gap{min-width:0;border:0;padding:0}
+.bubble .h{display:none}
+
+/* never slots */
+.tokens{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tok{padding:2px 2px}
+.slot{min-width:30px;height:34px;border-radius:10px;border:2px dashed var(--line);background:transparent;cursor:pointer;font:900 .95rem var(--body);color:var(--muted);padding:0 6px}
+.slot:hover{border-color:var(--sun);color:var(--sun)}
+.slot.right{border:2px solid var(--ok);background:rgba(75,224,138,.18);color:var(--ok)}
+.slot.wrong{border:2px solid var(--no);background:rgba(255,107,107,.15);color:var(--no);text-decoration:line-through}
+
+/* speed */
+.speed{display:grid;gap:14px;justify-items:center;text-align:center;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:20px 16px;margin-bottom:30px}
+.timer{width:100%;height:12px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pink),var(--sun))}
+.big{font-family:var(--display);font-size:clamp(1.7rem,7vw,2.8rem);line-height:1.1;min-height:1.2em}
+.big.flash-ok{color:var(--ok)}.big.flash-no{color:var(--no)}
+.fsbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,480px)}
+.fsbtns .btn{font-family:var(--display);font-weight:400;font-size:1.5rem;padding:18px 10px}
+.fsbtns .f{background:var(--cyan);border-color:var(--cyan);color:#10142b}
+.fsbtns .s{background:var(--pink);border-color:var(--pink);color:#fff}
+.scoreline{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* talk */
+.me{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.me p{margin:0;font-weight:900}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font:800 .95rem var(--body);padding:7px 13px;border-radius:999px;border:2px solid var(--line);background:var(--panel);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#10142b}
+.pill.tf[aria-pressed="true"]{background:var(--sun);border-color:var(--sun)}
+.out{background:var(--panel2);border-radius:16px;padding:12px 16px;font-weight:800;display:grid;gap:6px}
+.out p{margin:0}
+.spin{font-family:var(--display);font-size:clamp(1.1rem,4vw,1.6rem);line-height:1.25;text-align:center;padding:18px 12px;border-radius:18px;background:linear-gradient(135deg,#3a2a6e,#1d2f6e);border:2px solid var(--violet);min-height:3.4em;display:grid;place-items:center}
+.ans{color:var(--muted);font-weight:700;text-align:center}
+
+/* result */
+.result{text-align:center;display:grid;gap:12px;justify-items:center;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px 16px;margin-bottom:30px}
+.result .stars{font-size:2.6rem}
+.xpfloat{position:fixed;z-index:50;font-family:var(--display);color:var(--lime);pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 8px #000}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:30px}
+@media (prefers-reduced-motion:reduce){.shake,.pop,.xpfloat{animation:none}.mcard,.opt{transition:none}}
+/* extra: sports */
+.tbl{border-collapse:separate;border-spacing:4px;margin:0 auto 14px;font-weight:900}
+.tbl th,.tbl td{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 14px;text-align:center}
+.tbl th{color:var(--cyan);font-family:var(--display);font-weight:400}
+.tbl td.y{color:var(--ok)}.tbl td.n{color:var(--no)}
+.emo{font-size:3.4rem;line-height:1;display:block;text-align:center;margin-bottom:4px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px;margin-bottom:16px}
+.sp{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 6px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:800 .95rem var(--body)}
+.sp span{font-size:2.2rem;line-height:1}
+.sp:hover{border-color:var(--lime)}
+.op{display:grid;gap:10px}
+.op select{font:800 1rem var(--body);padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);max-width:100%}
+.scenebox{border-radius:18px;overflow:hidden;border:3px solid var(--line);background:#fdf3e1}
+.scene{display:block;width:100%;height:auto}
+.scene .hot{fill:transparent;stroke:transparent;stroke-width:5;cursor:pointer}
+.scene .hot:hover,.scene .hot:focus{stroke:#ffcf3a;stroke-dasharray:8 6;outline:none}
+.scene .hot.found{stroke:#ff4fa3;stroke-dasharray:none;fill:rgba(255,79,163,.15)}
+.scene .hot.safe{stroke:#1e8a4c;stroke-dasharray:none;fill:rgba(75,224,138,.15)}
+.rules .learn{grid-column:1/-1}
+.langbtn{font:900 .85rem var(--body);background:var(--panel);border:2px solid var(--line);border-radius:10px;height:34px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.langbtn[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#14172f}
+.esl{display:block;color:#ffd9a0;font-style:italic;font-weight:700;font-size:.92rem;margin-top:4px}
+[data-es]{display:none}body.es-on [data-es]{display:block}
+.es-card{--c:var(--sun);margin-bottom:14px}
+.es-card p{margin:0}
+.learn{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c,var(--cyan));border-radius:18px;padding:14px 18px;display:grid;gap:8px;font-weight:700}
+.learn .lt{font-family:var(--display);font-weight:400;font-size:1.25rem;color:var(--c,var(--cyan))}
+.learn p{margin:0;line-height:1.6}
+.learn .es{background:var(--bg2);border-radius:12px;padding:8px 12px;color:var(--muted);font-style:italic}
+.tl{width:100%;max-width:520px;height:auto;display:block;font-family:var(--body)}
+.gt{border-collapse:separate;border-spacing:0 6px;width:100%}
+.gt th{width:44px;background:var(--c,var(--cyan));color:#14172f;font-size:1.1rem;border-radius:10px 0 0 10px;padding:6px}
+.gt td{background:var(--bg2);border-radius:0 10px 10px 0;padding:8px 12px}
+.gt b{color:var(--c,var(--cyan))}
+.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.quad div{background:var(--bg2);border:3px solid var(--q);border-radius:16px;padding:12px;display:grid;gap:2px;justify-items:center;text-align:center}
+.quad span{font-size:2rem}.quad b{color:var(--q);font-size:1.15rem}.quad small{color:var(--muted);font-weight:700}
+.tline{margin:0;padding-left:26px;display:grid;gap:8px;font-weight:800}
+.tline li{background:rgba(75,224,138,.12);border-left:4px solid var(--ok);border-radius:10px;padding:8px 12px}
+.mk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mk select{font:800 1rem var(--body);padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);flex:1 1 180px;min-width:0}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
+.acard{display:grid;gap:2px;justify-items:center;text-align:center;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 8px;cursor:pointer;color:var(--ink);font:800 .95rem var(--body)}
+.acard:hover{border-color:var(--lime);transform:translateY(-2px)}
+.acard .ae{font-size:2.4rem;line-height:1.1}.acard b{color:var(--lime)}
+.acard .esl{display:none}body.es-on .acard .esl{display:block}
+.bigq{display:grid;justify-items:center;gap:8px;text-align:center;background:var(--bg2);border-radius:18px;padding:18px;margin:10px 0 14px}
+.bigq .ae{font-size:4rem;line-height:1}.bigq b{font-size:clamp(1.3rem,4vw,1.9rem)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;grid-column:1/-1}
+.side{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:14px 16px;font-weight:700}
+.side .lt{font-family:var(--display);font-size:1.25rem;color:var(--c)}.side u{text-decoration-color:var(--c);text-decoration-thickness:3px}
+.learn u{text-decoration-color:var(--violet);text-decoration-thickness:3px}
+.story{grid-column:1/-1;background:#fffdf4;color:#1f2340;border-radius:16px;padding:14px 18px;font-weight:600;line-height:1.7}.story h3{margin:0 0 6px;font-family:var(--display);font-weight:400;color:#0f766e}.story b{color:#c2410c}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:10px}
+.bin{border:2px dashed var(--c);border-radius:14px;padding:10px;min-height:80px}.bin>b{color:var(--c);display:block;margin-bottom:6px}.bin div{display:flex;flex-wrap:wrap;gap:6px}
+.mkr{margin-top:12px}.mkr .row{margin-top:6px}.tag{background:var(--c);color:#14172f;border-radius:999px;padding:2px 10px;font-weight:900;font-size:.8rem}
+.btn.sm{padding:6px 12px;font-size:.9rem}.btn.on{background:var(--lime);color:#14172f;border-color:var(--lime)}
+.nbpage{background:#fffdf4;color:#1f2340;border-radius:16px;padding:16px;margin-top:14px;background-image:repeating-linear-gradient(transparent 0 27px,#d6e4ff 27px 28px);border-left:6px solid #ff8fa3;font-weight:700;line-height:28px}
+.nbpage h3{margin:0 0 10px;font-family:var(--display);font-weight:400;font-size:1.5rem;color:#d6336c}.nbpage b{color:#0f766e}
+@media print{body *{visibility:hidden}.nbpage,.nbpage *{visibility:visible}.nbpage{position:absolute;inset:0}}
+.scene{font-size:2.6rem;text-align:center;letter-spacing:6px}
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.formula .fp{background:var(--c);color:#14172f;border-radius:10px;padding:6px 12px;font-weight:900}.formula .fp:first-child{background:#fff}
+.formula .fc{font-size:1.6rem;font-weight:900;color:var(--c)}
+.ex{font-size:1.15rem;background:var(--bg2);border-radius:12px;padding:8px 12px}.side b{color:var(--c)}
+.side .es{background:var(--bg2);border-radius:12px;padding:8px 12px;color:var(--muted);font-style:italic}
+.chainl{display:grid;gap:6px;padding-left:1.4em;font-weight:800}.chainl u{text-decoration-color:var(--lime);text-decoration-thickness:3px}
+.opt.ok{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 25%,var(--panel))}
+.nbcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.nbcols .c1{color:#0f766e}.nbcols .c2{color:#7c3aed}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="hud"><div class="inner">
+  <span class="lvl" id="lvl">LV 1 · ROOKIE</span>
+  <div class="xp" aria-hidden="true"><i id="xpbar"></i></div>
+  <span class="xpn" id="xpn">0 XP</span>
+  <span class="chip" title="Streak">🔥 <span id="streak">0</span></span>
+  <span class="chip" title="Stars">⭐ <span id="starsTot">0</span></span>
+  <button class="icon-btn" id="snd" type="button" aria-label="Sound on/off">🔊</button>
+  <button class="langbtn" id="lang" type="button" aria-pressed="false" title="Mostrar también en español">🇲🇽 ES</button>
+</div></div>
+
+<header class="hero"><div class="inner">
+  <div class="kick">Grammar · First &amp; Second Conditional</div>
+  <h1>What <span>If…?</span> 🤔</h1>
+  <p class="lead"><b style="color:#5eead4">If it rains, I'll stay home.</b> 🌧️ &nbsp;·&nbsp; <b style="color:#c4a1ff">If I could fly, I'd go to Paris.</b> 🦸 Learn when to use each one, play the missions and win XP!</p>
+  <p class="lead esl" data-es>🇲🇽 Primer condicional = algo real o posible. Segundo condicional = algo imaginario. Aprende a usarlos jugando.</p>
+</div></header>
+
+<main class="inner">
+  <section id="map" class="map" aria-label="Missions"></section>
+  <section id="view" hidden></section>
+  <footer>First and second conditional practice. Progress is saved in this browser. <button class="btn ghost" id="resetAll" type="button" style="padding:4px 10px;font-size:.8rem">Reset progress</button></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.92;s.speak(u);}catch(e){}}
+const G=" <span class='gap'>___</span> ";
+
+/* ---------- STATE ---------- */
+const KEY="whatIf.v1";let S={xp:0,stars:{},best:0,mute:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}hud();}
+let streak=0;
+const LV=["ROOKIE","EXPLORER","CHALLENGER","EXPERT","MASTER","LEGEND"];
+function hud(){const l=Math.floor(S.xp/150);$("lvl").textContent="LV "+(l+1)+" · "+LV[Math.min(l,LV.length-1)];$("xpbar").style.width=((S.xp%150)/150*100)+"%";$("xpn").textContent=S.xp+" XP";$("streak").textContent=streak;$("starsTot").textContent=Object.values(S.stars).reduce((a,b)=>a+b,0);$("snd").textContent=S.mute?"🔇":"🔊";}
+function addXP(n,anchor){S.xp+=n;save();if(anchor&&!RM){const r=anchor.getBoundingClientRect();const f=el("div","xpfloat","+"+n+" XP");f.style.left=(r.left+r.width/2-30)+"px";f.style.top=(r.top-10)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1000);}}
+$("snd").onclick=()=>{S.mute=!S.mute;save();};
+$("resetAll").onclick=()=>{if(confirm("Reset all your XP and stars?")){S={xp:0,stars:{},best:0,mute:S.mute};streak=0;save();showMap();}};
+
+/* ---------- SOUND + CONFETTI ---------- */
+let AC=null;
+function beep(ok){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,170];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.12,AC.currentTime+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.09+.16);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.18);});}catch(e){}}
+function confetti(){if(RM)return;const c=$("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#ffd166","#ff4fa3","#3be3ff","#ffcf3a","#9b7bff"];const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});if(++t<120)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();}
+const PRAISE=["Awesome!","Great job!","Nailed it!","Boom! 💥","Correct!","You rock!","Perfect!"];
+
+/* ---------- ENGINE ---------- */
+let keyHandler=null;
+document.addEventListener("keydown",e=>{if(keyHandler)keyHandler(e);});
+function fillGaps(card,a){const g=card.querySelectorAll(".prompt .gap");const p=a.split(" … ");g.forEach((x,k)=>{x.textContent=p[k]!==undefined?p[k]:"";x.classList.add("filled");});}
+function openMission(M){keyHandler=null;$("map").hidden=true;const v=$("view");v.hidden=false;
+  CUR=M;const E=S.es&&MES[M.id]||null;
+  v.innerHTML=`<div class="mtop"><button class="btn ghost" id="back" type="button">← Map${S.es?" · Mapa":""}</button><div><div class="kick">${M.boss?"Final battle":M.bonus?"Bonus mission":"Mission "+M.n} · ${M.ref}</div><h2>${M.icon} ${M.title}</h2>${E?`<div class="esl">🇲🇽 ${E.t}</div>`:""}</div></div><div class="mbar"><i id="mprog"></i></div>${M.intro?`<div class="intro">${M.intro}${E&&E.i?`<span class="esl">🇲🇽 ${E.i}</span>`:""}</div>`:""}${M.rules?`<div class="rules">${M.rules}</div>`:""}${E&&E.r?`<div class="learn es-card"><b class="lt">🇲🇽 Explicación en español</b>${E.r}</div>`:""}<div id="log" class="log"></div><div id="stage"></div>`;
+  $("back").onclick=showMap;window.scrollTo({top:0});return $("stage");}
+function runSteps(M,steps,opt){opt=opt||{};const stage=openMission(M);const log=$("log");let i=0,good=0,lives=opt.lives||0;
+  function next(){$("mprog").style.width=(i/steps.length*100)+"%";if(i>=steps.length)return endMission(M,good/steps.length);
+    const s=steps[i];stage.innerHTML="";const card=el("div","qcard pop");stage.appendChild(card);
+    card.innerHTML=`<div class="qmeta"><span>${i+1} / ${steps.length}</span>${opt.lives?`<span class="hearts" aria-label="${lives} lives">${"❤️".repeat(lives)}${"🖤".repeat(opt.lives-lives)}</span>`:`<span>🔥 ${streak}</span>`}</div>`;
+    if(s.custom){s.custom(card,res);return;}
+    card.insertAdjacentHTML("beforeend",`<div class="prompt">${s.q}</div>`);if(S.es)addEs(card,s);
+    const box=el("div","opts");card.appendChild(box);
+    (s.keep?s.o:shuffle(s.o)).forEach(o=>{const b=el("button","opt",o);b.type="button";b.dataset.v=o;b.onclick=()=>{if(card.dataset.done)return;card.dataset.done=1;const ok=s.any||o===s.a;b.classList.add(ok?"right":"wrong");if(!ok){const r=[...box.children].find(x=>x.dataset.v===s.a);if(r)r.classList.add("right");}fillGaps(card,s.a);res(ok,b);};box.appendChild(b);});
+    function res(ok,anchor){if(ok){good++;streak++;addXP(10+(streak>=3?5:0),anchor);beep(true);}else{streak=0;beep(false);card.classList.remove("pop");void card.offsetWidth;card.classList.add("shake");if(opt.lives)lives--;}hud();
+      const meta=card.querySelector(".hearts");if(meta)meta.textContent="❤️".repeat(lives)+"🖤".repeat(opt.lives-lives);
+      card.appendChild(el("div","fb "+(ok?"good":"bad"),(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]+(streak>=3?" 🔥 Streak x"+streak+"!":""):"Not quite. "+(s.a&&!s.custom?"Answer: <b>"+s.a+"</b>":""))+(s.why?"<span>"+s.why+"</span>":"")+(S.es&&s.say&&ESW[s.say]?"<span class='esl'>🇲🇽 "+s.say+" = "+ESW[s.say]+"</span>":"")+(S.es&&!ok?"<span class='esl'>🇲🇽 Casi. Revisa la respuesta correcta en verde.</span>":"")));
+      if(opt.log){const p=card.querySelector(".prompt").cloneNode(true);log.appendChild(el("div","bubble "+(s.side||""),p.innerHTML));}
+      if(s.say)speak(s.say);
+      if(opt.lives&&lives<=0){const go=el("button","btn pink","💀 Game over · Try again");go.type="button";go.onclick=()=>runSteps(M,opt.rebuild?opt.rebuild():steps,opt);card.appendChild(go);go.focus({preventScroll:true});return;}
+      const nb=el("button","btn go",i+1<steps.length?"Next →":"Finish 🏁");nb.type="button";nb.onclick=()=>{i++;next();};card.appendChild(nb);nb.focus({preventScroll:true});}}
+  next();}
+function endMission(M,ratio,extra){keyHandler=null;const st=ratio>=.9?3:ratio>=.6?2:1;S.stars[M.id]=Math.max(S.stars[M.id]||0,st);save();if(st>=2)confetti();
+  const p=$("mprog");if(p)p.style.width="100%";const stage=$("stage");const idx=MISSIONS.indexOf(M),nx=MISSIONS[idx+1];
+  stage.innerHTML="";const r=el("div","result pop",`<div class="kick">Mission complete</div><div class="stars">${starHtml(st)}</div><h2>${st===3?"Perfect!":st===2?"Great work!":"Good try!"}</h2>${extra||""}<p style="margin:0;color:var(--muted);font-weight:700">${Math.round(ratio*100)}% · Total: ${S.xp} XP</p>`);
+  const row=el("div","row");row.style.justifyContent="center";const a=el("button","btn","↻ Play again");a.type="button";a.onclick=()=>play(M);const b=el("button","btn ghost","🗺️ Map");b.type="button";b.onclick=showMap;row.append(a,b);
+  if(nx){const c=el("button","btn go","Next: "+nx.title+" →");c.type="button";c.onclick=()=>play(nx);row.append(c);}r.appendChild(row);stage.appendChild(r);}
+const starHtml=n=>[0,1,2].map(k=>k<n?"⭐":"<span class='off'>⭐</span>").join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say);}},true);
+const pick3=(a,pool)=>shuffle([a,...shuffle(pool.filter(x=>x!==a)).slice(0,2)]);
+
+
+
+
+/* ---------- explanation cards ---------- */
+const tbl=rows=>`<table class="gt">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`;
+const C1="#5eead4",C2="#c4a1ff";
+const FORM=(c,ifp,res)=>`<div class="formula" style="--c:${c}"><span class="fp">If</span><span class="fp">${ifp}</span><span class="fc">,</span><span class="fp">${res}</span></div>`;
+const RU_RULES=`<div class="two">
+<div class="side" style="--c:${C1}"><b class="lt">1️⃣ FIRST CONDITIONAL · REAL 🌧️</b>
+<div class="scene">🌧️ ➡️ ☂️</div>
+${FORM(C1,"present simple","will / won't + verb")}
+<p class="ex">If it <u>rains</u>, I <b>will take</b> my umbrella.</p>
+<p>✅ A <b>real</b> or <b>possible</b> situation in the future. It can happen!</p>
+${tbl([["😃","If you <u>study</u>, you <b>will pass</b> the test."],["🙅","If we <u>don't hurry</u>, we <b>won't catch</b> the bus."],["❓","What <b>will</b> you <b>do</b> if it <u>snows</u>?"]])}
+<p class="es">💡 Primer condicional = algo <b>real o posible</b> en el futuro. If + presente, will + verbo. <i>Si llueve, llevaré mi paraguas.</i></p></div>
+<div class="side" style="--c:${C2}"><b class="lt">2️⃣ SECOND CONDITIONAL · IMAGINARY 💭</b>
+<div class="scene">💭 🦄 💰</div>
+${FORM(C2,"past simple","would / wouldn't + verb")}
+<p class="ex">If I <u>had</u> a million dollars, I <b>would buy</b> a house.</p>
+<p>💭 An <b>imaginary</b>, <b>unreal</b> or <b>very unlikely</b> situation (now or in the future). It's a dream!</p>
+${tbl([["🦸","If I <u>could</u> fly, I <b>would visit</b> Paris."],["🙋","If I <u>were</u> you, I <b>would sleep</b> more. (advice)"],["❓","What <b>would</b> you <b>do</b> if you <u>found</u> a dragon?"]])}
+<p class="es">💡 Segundo condicional = algo <b>imaginario o casi imposible</b>. If + pasado, would + verbo. <i>Si tuviera un millón, compraría una casa.</i> Con I / he / she usamos <b>were</b>: If I were you… (Si yo fuera tú…)</p></div></div>
+<div class="learn" style="--c:var(--sun)"><b class="lt">🔄 The comma and the order</b><p>We can start with the result: <b>I will take my umbrella if it rains.</b> → no comma!<br>If at the start → use a comma: <b>If it rains, I will take my umbrella.</b></p><p>⚠️ Never use <s>will</s> or <s>would</s> in the <b>if</b> part: <s>If it will rain</s> ❌ · <s>If I would have</s> ❌</p><p class="es">💡 Cuando la oración empieza con If, va una coma. Nunca pongas will o would en la parte del if.</p></div>`;
+function ruSteps(){return [
+  {q:"First conditional: If + <b>present</b>, …",o:["will + verb","would + verb"],keep:true,a:"will + verb"},
+  {q:"Second conditional: If + <b>past</b>, …",o:["would + verb","will + verb"],keep:true,a:"would + verb"},
+  {q:"Which conditional is for <b>real, possible</b> situations?",o:["1st conditional","2nd conditional"],keep:true,a:"1st conditional"},
+  {q:"Which conditional is for <b>imaginary</b> situations?",o:["2nd conditional","1st conditional"],keep:true,a:"2nd conditional"},
+  {q:"Which sentence is correct?",o:["If it rains, I will stay home.","If it will rain, I stay home."],keep:true,a:"If it rains, I will stay home.",why:"No will in the if part!"},
+  {q:"Which sentence is correct?",o:["If I had wings, I would fly.","If I would have wings, I fly."],keep:true,a:"If I had wings, I would fly.",why:"No would in the if part!"},
+  {q:"If I"+G+"you, I would study more.",o:["were","am","will be"],keep:true,a:"were",why:"If I were you… = advice"}];}
+
+/* ---------- 2 · REAL OR DREAM? ---------- */
+const RD2=[["🍬","If you eat too much candy, you'll feel sick.","1"],["🦄","If I had a unicorn, I would ride it to school.","2"],["⚽","If we win tomorrow, we'll be the champions.","1"],["🦸","If I were invisible, I would play tricks on my teacher.","2"],["📱","If my phone dies, I'll call you from my mom's phone.","1"],["👽","If an alien visited my house, I would give it tacos.","2"],["😴","If you go to bed late, you'll be tired tomorrow.","1"],["🧙","If I could do magic, I would stop homework forever.","2"],["🌧️","If it rains on Saturday, we won't go to the park.","1"],["🐳","If I lived in the ocean, I would talk to whales.","2"]];
+function rdSteps(){return shuffle(RD2).map(r=>({q:`<span class="emo">${r[0]}</span>${r[1]}<small>Real / possible (1st) or imaginary (2nd)?</small>`,o:["1️⃣ real / possible","2️⃣ imaginary"],keep:true,a:r[2]==="1"?"1️⃣ real / possible":"2️⃣ imaginary",say:r[1]}));}
+
+/* ---------- 3 · FIRST CONDITIONAL PRACTICE ---------- */
+function f1Steps(){return shuffle([
+  {q:"If you"+G+"hard, you will pass. <span class='h'>(study)</span>",o:["study","will study","studied"],a:"study"},
+  {q:"If it's sunny, we"+G+"to the beach. <span class='h'>(go)</span>",o:["will go","go","would go"],a:"will go"},
+  {q:"If she"+G+"late, she'll miss the bus. <span class='h'>(wake up)</span>",o:["wakes up","will wake up","woke up"],a:"wakes up"},
+  {q:"If you don't eat, you"+G+"hungry. <span class='h'>(be)</span>",o:["will be","are","would be"],a:"will be"},
+  {q:"If we don't hurry, we"+G+"the movie. <span class='h'>(not see)</span>",o:["won't see","don't see","wouldn't see"],a:"won't see"},
+  {q:"My mom will be angry if I"+G+"my room. <span class='h'>(not clean)</span>",o:["don't clean","won't clean","didn't clean"],a:"don't clean"},
+  {q:"What will you do if the teacher"+G+"? <span class='h'>(not come)</span>",o:["doesn't come","won't come","didn't come"],a:"doesn't come"},
+  {q:"If he"+G+"the dog, it will be happy. <span class='h'>(walk)</span>",o:["walks","walk","will walk"],a:"walks",why:"he / she / it → walks (+s)"}]);}
+
+/* ---------- 4 · SECOND CONDITIONAL PRACTICE ---------- */
+function f2Steps(){return shuffle([
+  {q:"If I"+G+"rich, I would travel the world. <span class='h'>(be)</span>",o:["were","am","will be"],a:"were"},
+  {q:"If I had a dog, I"+G+"it Max. <span class='h'>(call)</span>",o:["would call","will call","called"],a:"would call"},
+  {q:"If she"+G+"Spanish, she would live in Mexico. <span class='h'>(speak)</span>",o:["spoke","speaks","would speak"],a:"spoke"},
+  {q:"If we"+G+"a car, we would drive to the beach. <span class='h'>(have)</span>",o:["had","have","would have"],a:"had"},
+  {q:"If I could fly, I"+G+"to school. <span class='h'>(not walk)</span>",o:["wouldn't walk","won't walk","didn't walk"],a:"wouldn't walk"},
+  {q:"What"+G+"you do if you saw a ghost?",o:["would","will","did"],a:"would"},
+  {q:"If I"+G+"you, I would say sorry.",o:["were","was being","am"],a:"were",why:"If I were you = advice"},
+  {q:"If they"+G+"more time, they would help us. <span class='h'>(have)</span>",o:["had","have","will have"],a:"had"}]);}
+
+/* ---------- 5 · MATCH THE HALVES ---------- */
+const HV=[["If you heat water to 100 °C,","it will boil.","1"],["If I see Ana,","I'll give her your message.","1"],["If you don't wear a coat,","you'll be cold.","1"],["If I met a famous singer,","I would ask for a selfie.","2"],["If I had superpowers,","I would help people.","2"],["If my cat could talk,","it would ask for more food.","2"]];
+function hvSteps(){return shuffle(HV).map(h=>({q:"🧩 "+h[0]+G+"<small>Choose the best ending.</small>",o:pick3(h[1],HV.map(x=>x[1])),a:h[1],say:h[0]+" "+h[1]}));}
+
+/* ---------- 6 · CHAIN STORY (1st conditional) ---------- */
+const CH=["If I wake up late, I'll miss the bus.","If I miss the bus, I'll walk to school.","If I walk to school, I'll be tired.","If I'm tired, I'll fall asleep in class.","If I fall asleep in class, the teacher will be angry.","If the teacher is angry, I'll have extra homework!"];
+function chain(M){const st=openMission(M);let n=0,miss=0;
+  st.innerHTML=`<div class="card"><div class="prompt">⛓️ Chain story · First conditional<small>Put the sentences in order. Each result starts the next sentence!</small>${S.es?`<span class="esl">🇲🇽 Ordena la historia. El resultado de una oración es el inicio de la siguiente.</span>`:""}</div><ol class="chainl" id="chl"></ol><div class="opts" id="cho"></div><p id="chf" style="font-weight:800;min-height:1.5em"></p><div class="row"><button class="btn go" id="chd" type="button" hidden>Finish ✔</button></div></div>`;
+  shuffle(CH).forEach(s=>{const b=el("button","opt",s);b.type="button";b.onclick=()=>{if(s===CH[n]){n++;b.remove();$("chl").insertAdjacentHTML("beforeend",`<li class="pop">${s.replace(/^(If [^,]+),/,"<u>$1</u>,")}</li>`);speak(s);beep(true);$("chf").textContent="";if(n===CH.length){$("chf").textContent="😂 Oh no! Now make your own chain story!";$("chd").hidden=false;$("chd").focus();}}else{miss++;beep(false);$("chf").textContent="🤔 Look at the end of the last sentence. What comes next?";}};$("cho").appendChild(b);});
+  $("chd").onclick=()=>endMission(M,Math.max(.4,1-miss/6));}
+
+/* ---------- 7 · WHAT WOULD YOU DO? ---------- */
+const WW=[["🦁","If you found a lion in your kitchen, what would you do?",["I would run away!","I would call the zoo.","I would give it my sandwich."]],["💰","If you had a million pesos, what would you buy?",["I would buy a house for my family.","I would buy a lot of video games.","I would travel to Japan."]],["🦸","If you could have one superpower, what would it be?",["I would fly.","I would be invisible.","I would read minds."]],["🏫","If you were the principal, what would you change?",["I would make lunch longer.","I would have no homework on Fridays.","I would build a pool."]],["🌧️","If it rains this weekend, what will you do?",["I'll watch movies at home.","I'll play board games.","I'll sleep all day."]],["🎂","If your friend has a party on Saturday, what will you take?",["I'll take a cake.","I'll take a present.","I'll take my speaker."]]];
+function talk(M){const st=openMission(M);let n=0;const list=shuffle(WW);const log=[];
+  const show=()=>{const w=list[n];const two=/would/.test(w[1]);
+   st.innerHTML=`<div class="card"><div class="prompt">🗣️ Ask your partner! (${n+1}/${list.length})<small>Read the question. Your partner chooses or says their own answer.</small>${S.es?`<span class="esl">🇲🇽 Lee la pregunta a tu compañero. Puede elegir o decir su propia respuesta.</span>`:""}</div>
+   <div class="bigq"><span class="ae">${w[0]}</span><b>${w[1]}</b><span class="tag" style="--c:${two?C2:C1}">${two?"2nd · would":"1st · will"}</span><button class="btn" type="button" id="say">🔊</button></div>
+   <div class="opts" id="wo"></div><p id="wf" style="font-weight:800;min-height:1.5em"></p><div class="row"><button class="btn" id="nx" type="button" hidden>${n<list.length-1?"Next question →":"See results ✔"}</button></div></div>`;
+   $("say").onclick=()=>speak(w[1]);speak(w[1]);
+   w[2].forEach(o=>{const b=el("button","opt",o);b.type="button";b.onclick=()=>{st.querySelectorAll("#wo .opt").forEach(x=>{x.disabled=true;x.classList.toggle("ok",x===b)});log.push(w[0]+" "+o);speak(o);beep(true);$("wf").innerHTML=`👉 Now say it with <b>${two?"would":"will"}</b> and add <i>because…</i>`;$("nx").hidden=false;$("nx").focus();};$("wo").appendChild(b);});
+   $("nx").onclick=()=>{n++;if(n<list.length)show();else endMission(M,1,`<p style="font-weight:800">${log.join("<br>")}</p>`);};};
+  show();}
+
+/* ---------- 8 · NOTEBOOK PROJECT ---------- */
+const MY=[["1","If I finish my homework early,",["I'll play video games.","I'll go to the park.","I'll watch a series."]],["1","If it's sunny on Sunday,",["I'll ride my bike.","I'll go swimming.","I'll visit my grandparents."]],["1","If I get a good grade,",["my parents will be happy.","I'll celebrate with pizza.","I'll tell my friends."]],["2","If I were a famous person,",["I would help animals.","I would sing on TV.","I would travel the world."]],["2","If I could live anywhere,",["I would live in Canada.","I would live by the sea.","I would live in a castle."]],["2","If I had a time machine,",["I would visit the dinosaurs.","I would go to the future.","I would meet my grandparents as kids."]]];
+function mine(M){const st=openMission(M);const pick={};
+  st.innerHTML=`<div class="card"><div class="prompt">📓 Notebook project · “Real Plans & Big Dreams”<small>Choose an ending for each sentence. Then copy the page in your notebook and draw!</small>${S.es?`<span class="esl">🇲🇽 Elige un final para cada oración. Luego copia la página en tu cuaderno y haz dibujos.</span>`:""}</div>
+  ${MY.map((m,i)=>`<div class="mkr"><span class="tag" style="--c:${m[0]==="1"?C1:C2}">${m[0]==="1"?"1st · real":"2nd · dream"}</span> <b>${m[1]}</b><div class="row">${m[2].map(o=>`<button class="btn sm" type="button" data-i="${i}">${o}</button>`).join("")}</div></div>`).join("")}
+  <div class="nbpage" id="nb"><h3>✏️ Real Plans &amp; Big Dreams</h3><div class="nbcols"><div><b class="c1">🌧️ Real plans (will)</b><ol id="nb1"></ol></div><div><b class="c2">💭 Big dreams (would)</b><ol id="nb2"></ol></div></div><p style="color:#666;font-size:.9rem">+ Write 2 more sentences of your own and draw a picture for your favorite dream ✨</p></div>
+  <div class="row"><button class="btn" id="mread" type="button">🔊 Read aloud</button><button class="btn" id="mprint" type="button">🖨️ Print</button><button class="btn go" id="mdone" type="button">Finish ✔</button></div></div>`;
+  const line=i=>`<li>${MY[i][1]} ${pick[i]?`<b>${pick[i]}</b>`:"________"}</li>`;
+  const draw=()=>{$("nb1").innerHTML=[0,1,2].map(line).join("");$("nb2").innerHTML=[3,4,5].map(line).join("");};
+  st.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=b.dataset.i;pick[i]=b.textContent;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw();});
+  $("mread").onclick=()=>speak(MY.map((m,i)=>m[1]+" "+(pick[i]||"")).join(" "));$("mprint").onclick=()=>window.print();
+  $("mdone").onclick=()=>endMission(M,Object.keys(pick).length/MY.length,`<p style="font-weight:800">📓 Now copy your page in your notebook: 3 real plans + 3 big dreams, 2 more sentences of your own and a picture!</p>`);draw();}
+
+/* ---------- BOSS ---------- */
+function bossSteps(){return shuffle([...ruSteps(),...rdSteps().slice(0,4),...f1Steps(),...f2Steps(),...hvSteps().slice(0,3)]).slice(0,15);}
+
+/* ---------- MISSIONS ---------- */
+const MISSIONS=[
+ {id:"ru",n:1,icon:"📏",title:"The Two Conditionals",ref:"Explanation",sub:"If + present → will · If + past → would",c:"var(--lime)",rules:RU_RULES,run:M=>runSteps(M,ruSteps())},
+ {id:"rd",n:2,icon:"🦄",title:"Real or Dream?",ref:"1st or 2nd?",sub:"Possible or imaginary",c:"var(--violet)",run:M=>runSteps(M,rdSteps())},
+ {id:"f1",n:3,icon:"🌧️",title:"Real Plans",ref:"First conditional",sub:"If it rains, I'll…",c:"var(--cyan)",run:M=>runSteps(M,f1Steps())},
+ {id:"f2",n:4,icon:"💭",title:"Big Dreams",ref:"Second conditional",sub:"If I had…, I would…",c:"var(--pink)",run:M=>runSteps(M,f2Steps())},
+ {id:"hv",n:5,icon:"🧩",title:"Match the Halves",ref:"Practice",sub:"Join the two parts",c:"var(--sun)",run:M=>runSteps(M,hvSteps())},
+ {id:"ch",n:6,icon:"⛓️",title:"Chain Story",ref:"First conditional",sub:"If I wake up late…",c:"var(--lime)",run:chain},
+ {id:"ww",n:7,icon:"🗣️",title:"What Would You Do?",ref:"Speaking",sub:"Ask and answer",c:"var(--violet)",run:talk},
+ {id:"my",n:8,icon:"📓",title:"Real Plans & Big Dreams",ref:"Notebook project",sub:"Your own sentences",c:"var(--cyan)",run:mine},
+ {id:"boss",n:9,icon:"👾",title:"Boss Battle",ref:"Everything",sub:"15 questions · only 3 lives!",boss:true,intro:"Mixed questions. You have <b>3 lives</b> ❤️❤️❤️. Good luck!",run:M=>runSteps(M,bossSteps(),{lives:3,rebuild:bossSteps})}];
+function play(M){M.run(M);}
+function showMap(){CUR=null;keyHandler=null;$("view").hidden=true;$("view").innerHTML="";const m=$("map");m.hidden=false;m.innerHTML="";
+  MISSIONS.forEach(M=>{const st=S.stars[M.id]||0;const E=S.es&&MES[M.id];const b=el("button","mcard"+(st?" done":"")+(M.boss?" boss":""));b.type="button";if(M.c)b.style.setProperty("--c",M.c);
+    b.innerHTML=`<span class="n">${M.n}</span><span class="ic">${M.icon}</span><span class="ref">${M.ref}</span><b>${M.title}</b><span class="sub">${M.sub}</span>${E?`<span class="esl">🇲🇽 ${E.t} · ${E.s}</span>`:""}<span class="stars" aria-label="${st} of 3 stars">${starHtml(st)}</span>`;b.onclick=()=>play(M);m.appendChild(b);});
+  hud();}
+
+/* ---------- SPANISH MODE ---------- */
+let CUR=null;
+const MES={
+ ru:{t:"Los dos condicionales",s:"If + presente → will · If + pasado → would"},
+ rd:{t:"¿Real o sueño?",s:"Posible o imaginario"},
+ f1:{t:"Planes reales",s:"Si llueve, voy a…"},
+ f2:{t:"Grandes sueños",s:"Si tuviera…, yo…"},
+ hv:{t:"Une las mitades",s:"Junta las dos partes"},
+ ch:{t:"Historia en cadena",s:"Si me despierto tarde…"},
+ ww:{t:"¿Qué harías?",s:"Pregunta y contesta"},
+ my:{t:"Planes reales y grandes sueños",s:"Tus propias oraciones"},
+ boss:{t:"Batalla final",s:"15 preguntas · ¡solo 3 vidas!",i:"Preguntas mezcladas. Tienes 3 vidas. ¡Suerte!"}};
+const ESW={};
+const ESQ=[[/^Real \/ possible/,"¿Es real / posible (1º) o imaginario (2º)?"],[/^Choose the best ending/,"Elige el mejor final."]];
+const ESP=[[/^First conditional:/,"Primer condicional: If + presente, …"],[/^Second conditional:/,"Segundo condicional: If + pasado, …"],[/real, possible/,"¿Qué condicional es para situaciones reales o posibles?"],[/imaginary<\/b> situations/,"¿Qué condicional es para situaciones imaginarias?"],[/^Which sentence is correct/,"¿Qué oración es correcta?"],[/If I.*you, I would/,"Si yo fuera tú… (para dar consejos)"],[/will|won't|'ll/,"Primer condicional: If + presente, will + verbo."],[/would/,"Segundo condicional: If + pasado, would + verbo."],[/./,"¿Presente o pasado? ¿will o would?"]];
+function addEs(card,s){const p=card.querySelector(".prompt");p.querySelectorAll("small").forEach(sm=>{const t=sm.textContent.trim();for(const [re,es] of ESQ){if(re.test(t)){sm.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 ${t.replace(re,es)}</span>`);break;}}});
+  for(const [re,es] of ESP){if(re.test(s.q)){p.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 ${es}</span>`);break;}}
+  if(/<span class='h'>\(/.test(s.q)&&!p.querySelector(".esl"))p.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 Completa con la forma correcta del verbo entre paréntesis.</span>`);
+  if(/class='gap'/.test(s.q)&&!p.querySelector(".esl"))p.insertAdjacentHTML("beforeend",`<span class="esl">🇲🇽 Elige la opción correcta para completar la oración.</span>`);}
+function applyLang(){document.body.classList.toggle("es-on",!!S.es);$("lang").setAttribute("aria-pressed",String(!!S.es));$("lang").textContent=S.es?"🇲🇽 ES ✓":"🇲🇽 ES";}
+$("lang").onclick=()=>{S.es=!S.es;save();applyLang();if(CUR)play(CUR);else showMap();};
+applyLang();
+showMap();
+</script>
+</body>
+</html>
